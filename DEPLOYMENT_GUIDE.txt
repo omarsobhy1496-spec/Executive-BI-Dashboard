@@ -1,0 +1,10 @@
+SUBMISSION CHECKLIST
+1. Extract ZIP and install Python 3.9+.
+2. Run: python -m venv .venv
+3. Activate: .venv\Scripts\Activate.ps1 (Windows) or source .venv/bin/activate (Mac/Linux).
+4. Run: pip install -r requirements.txt
+5. Run: streamlit run app.py
+6. First launch requires internet access to download the CSV into data/superstore.csv.
+7. Push project to GitHub, then deploy app.py using Streamlit Community Cloud.
+8. Add the generated public URL to README.md and add screenshots before submission.
+A public URL cannot be generated until you publish through accounts you control.

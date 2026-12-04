@@ -1,76 +1,82 @@
-# Executive Retail Performance Dashboard
+📊 Executive Retail Performance Dashboard
 
-An interactive executive BI dashboard built with **Streamlit, Pandas, NumPy and Plotly**, using the public Sample Superstore retail dataset.
+An interactive Business Intelligence (BI) dashboard built with Python, Streamlit, and Plotly to analyze retail sales, profitability, discounting impact, and regional performance using the Sample Superstore dataset.
 
-## Business objective
-Monitor sales and profitability, compare regional and category performance, and identify discount-related profit risks.
+🌐 Live Public Application
 
-## Dataset
-- Source: [Sample Superstore CSV on GitHub](https://github.com/StephDacu/Superstore-Dataset)
-- Downloaded automatically to `data/superstore.csv` on first app launch.
-- Includes sales, profit, quantity, discount, category, segment and region.
-- Loaded from a relative path and cached with `@st.cache_data`.
+Live Dashboard URL: https://executive-bi-dashboard-kivzxcu63wwrukzwagfeh8.streamlit.app
 
-## Dashboard features
-- Four sidebar filters: Region, Category, Customer Segment and Order Year.
-- Five KPIs: Sales, Profit, Profit Margin, Orders and Customers.
-- Interactive Plotly visuals: monthly trend, category comparison, regional performance, discount-profit relationship and sub-category treemap.
-- Automated insights based on active filters.
-- Filtered CSV download and data preview.
-- Empty-state handling and custom dark theme.
+GitHub Repository: https://github.com/omarsobhy1496-spec/Executive-BI-Dashboard
 
-## Project structure
-```text
+✨ Key Features
+
+Interactive Sidebar Filters: Filter dynamically across Region, Category, Customer Segment, and Ship Mode, complete with record counters, a one-click filter reset button, and graceful empty-state handling.
+
+Executive KPI Snapshot: Tracks Total Sales ($2,297,201), Total Profit ($286,397), Profit Margin (12.5% vs. 12% target), Line Items (9,994 / 37,873 units), and Average Sale per Item ($229.86).
+
+Automated Business Insights: Dynamically highlights the lowest-profit category, top revenue-generating region, underperforming sub-categories, and discount-to-profit correlation (-0.22).
+
+Interactive Plotly Visuals:
+
+Trend / Ranking View: Sales & Profit performance across Sub-Categories.
+
+Comparison Charts: Grouped Category Sales vs. Profit comparison and horizontal Regional Performance bar chart.
+
+Relationship & Drilldown: Discount vs. Profit bubble scatter plot and hierarchical Category/Sub-Category profitability Treemap.
+
+Data Export: One-click download of the filtered dataset as a UTF-8 CSV file (filtered_superstore_data.csv).
+
+📸 Dashboard Screenshots
+
+1. Executive KPIs, Filters & Automated Insights
+
+2. Performance Charts & Discount-Profit Analysis
+
+3. Product Drilldown & Filtered Data Export
+
+🎯 3 Actionable Business Recommendations
+
+Restructure Pricing and Discount Policies for Tables and Furniture:
+
+Finding: While Furniture generates substantial revenue, it contributes the lowest net profit among all categories ($18,451), dragged down heavily by Tables (-$17,725 net loss).
+
+Action: Cap maximum allowable discounts on Tables and low-margin furniture items, bundle slow-moving furniture SKUs with higher-margin accessories, and renegotiate supplier or shipping costs for bulky items.
+
+Introduce Discount Guardrails Across All Regions:
+
+Finding: Discount levels exhibit a negative correlation with profit (-0.22), with high-discount transactions consistently clustering in negative-profit territory across segments.
+
+Action: Implement tiered discount approval thresholds (e.g., requiring manager sign-off for discounts above 20%) and shift promotional budgets toward volume-based incentives rather than flat price cuts.
+
+Scale High-Performing Assortment Strategies from the West Region:
+
+Finding: The West region leads overall revenue ($725,458) while maintaining healthy profit margins compared to underperforming regions.
+
+Action: Audit the product mix, customer segment targeting, and fulfillment modes (Ship Mode) driving conversion in the West, and replicate those promotional playbooks in lower-performing territories.
+
+🛠️ Project Structure
+
 Executive_BI_Dashboard/
-├── app.py
-├── requirements.txt
-├── README.md
-├── .gitignore
-├── .streamlit/config.toml
-└── data/README.md
-```
+├── .streamlit/
+│   └── config.toml          # Custom dark theme configuration
+├── data/
+│   ├── README.md            # Dataset documentation
+│   └── superstore.csv       # Clean retail dataset
+├── screenshots/             # Dashboard screenshots for documentation
+├── app.py                   # Main Streamlit BI application
+├── requirements.txt         # Python dependencies
+├── .gitignore               # Ignored local environments and cache files
+└── README.md                # Project documentation, live link & recommendations
 
-## Run locally
-Python 3.9+ recommended.
 
-### Windows PowerShell
-```powershell
+🚀 Run Locally
+
+# 1. Create and activate virtual environment
 python -m venv .venv
-.venv\Scripts\Activate.ps1
+.venv\Scripts\activate
+
+# 2. Install dependencies
 pip install -r requirements.txt
+
+# 3. Launch the Streamlit app
 streamlit run app.py
-```
-### macOS / Linux
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-streamlit run app.py
-```
-The first run needs internet access to download the CSV. After that, the app reads the local file.
-
-## Deploy on Streamlit Community Cloud
-1. Create a GitHub repository and upload the project.
-2. Open [Streamlit Community Cloud](https://share.streamlit.io/) and sign in with GitHub.
-3. Create an app, select the repository/branch, and set `app.py` as the main file.
-4. Deploy and copy the public URL.
-5. Replace the placeholder below with your URL.
-
-**Live Dashboard:** _Paste your Streamlit URL here after deployment._
-
-## Three actionable business recommendations
-1. **Control discount exposure:** review high-discount transactions and sub-categories with negative profit; introduce approval thresholds for unusually deep discounts.
-2. **Prioritize profitable growth:** compare profit alongside sales before allocating promotions or sales resources.
-3. **Investigate underperformers:** drill into low-profit sub-categories and regions, then validate pricing, product costs and shipping economics.
-
-## Suggested Conventional Commits
-```text
-chore: initialize executive BI dashboard
-feat: add cached retail dataset loading
-feat: add interactive KPI and Plotly analysis
-feat: add automated insights and filtered CSV export
-docs: add deployment guide and business recommendations
-```
-
-## Submission note
-The live public URL must be generated after publishing through your own GitHub and Streamlit Community Cloud accounts.
